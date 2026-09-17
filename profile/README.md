@@ -6,7 +6,7 @@ Delaware C-Corp. Founded by a Dallas–Fort Worth roofing contractor.
 
 **Stop drowning in claims. Start closing them.**
 
-[orpaynter.ai](https://orpaynter.ai) · Oliver@OrPaynter.com · 469-479-2526
+[orpaynter.ai](https://orpaynter.ai) · Ov@OrPaynter.com 
 
 ---
 
