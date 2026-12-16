@@ -12,7 +12,7 @@ Delaware C-Corp. Founded by a Dallas–Fort Worth roofing contractor.
 
 ## What this is
 
-OrPaynter is the software company. Oliver’s Roofing & Contracting is the trade company and the first real customer. They are not the same entity.
+OrPaynter is the software company. Oliver's Roofing and Contracting is the founder's own trade company. They are not the same entity.
 
 The product is **ZeroQ**: intake → evidence-linked draft → human gate → locked Decision Package.
 
