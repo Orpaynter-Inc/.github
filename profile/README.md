@@ -12,9 +12,9 @@ Delaware C-Corp. Founded by a Dallas–Fort Worth roofing contractor.
 
 ## What this is
 
-OrPaynter is the software company. Oliver’s Roofing & Contracting is the trade company and the first real customer. They are not the same entity.
+OrPaynter is the software company. Oliver's Roofing and Contracting is the founder's own trade company. They are not the same entity.
 
-The product is **ClaimFlow**: intake → evidence-linked draft → human gate → locked Decision Package.
+The product is **ZeroQ**: intake → evidence-linked draft → human gate → locked Decision Package.
 
 It is **not** an autonomous claims robot, a finished industry OS, or a 50-state contractor network.
 
@@ -31,7 +31,7 @@ Pinned on this account. Company home will be [github.com/Orpaynter-Inc](https://
 
 | Repo | Role |
 |---|---|
-| [AIA](https://github.com/orpaynter/AIA) | ClaimFlow / intelligence backend. Local prototype, production-scoped foundation. |
+| [AIA](https://github.com/orpaynter/AIA) | ZeroQ / intelligence backend. Local prototype, production-scoped foundation. |
 | [claimflow](https://github.com/orpaynter/claimflow) | One case state machine. Pages are views. TRAE/AIA gate release. |
 | [orpa](https://github.com/orpaynter/orpa) | Operator console. Identity-bound approve / reject. Payments off. |
 | [orpaynter-web](https://github.com/orpaynter/orpaynter-web) | Public product site. Record / Arena. Synthetic proving ground. |
@@ -42,8 +42,8 @@ Map of everything else: **[canonical vs historical](https://github.com/orpaynter
 
 | URL | Fact |
 |---|---|
-| [orpaynter.ai](https://orpaynter.ai) | ClaimFlow Pilot. “AI drafts. You govern.” This is the public product. |
-| orpaynter.com | Not a working marketing site until the ClaimFlow story is on that domain without a login wall. |
+| [orpaynter.ai](https://orpaynter.ai) | ZeroQ. “AI drafts. You govern.” This is the public product. |
+| orpaynter.com | Not a working marketing site until the ZeroQ story is on that domain without a login wall. |
 
 ## What we do not claim
 
