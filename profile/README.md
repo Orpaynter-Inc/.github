@@ -2,39 +2,40 @@
 
 Delaware C-Corp. Founded by a Dallas–Fort Worth roofing contractor.
 
-**Governed AI for roofing insurance claims.** A contractor turns photos and job files into an evidence-linked estimate. The system drafts. A named human approves. The audit trail stays locked.
+**OrPaynter, Inc. — governed AI for roofing, contracting, and insurance claims.** AI drafts. A named human approves. Every action is hash-bound, auditable, and reversible.
 
-**Stop drowning in claims. Start closing them.**
+**One roof for the whole loop.**
 
-[orpaynter.ai](https://orpaynter.ai) · Ov@OrPaynter.com 
+[orpaynter.ai](https://orpaynter.ai) · Ov@orpaynter.com
 
 ---
 
 ## What this is
 
-OrPaynter is the software company. Oliver’s Roofing & Contracting is the trade company and the first real customer. They are not the same entity.
+**OrPaynter, Inc.** is the software company and the canonical product name. **Oliver’s Roofing & Contracting, LLC** is the trade company and domain foundation. Same founder. Not the same entity.
 
-The product is **ClaimFlow**: intake → evidence-linked draft → human gate → locked Decision Package.
+Neither *ClaimFlow* nor *ZeroQ* is the product name. The company and product are **OrPaynter** (**OrPaynter, Inc.**): intake → evidence-linked draft → named human approval gate → sealed Decision Package.
 
-It is **not** an autonomous claims robot, a finished industry OS, or a 50-state contractor network.
+It is **not** an autonomous claims robot, a finished 50-state contractor network, or an unverified hype pitch.
 
 ## Operating law
 
-1. The system drafts. A human approves.
+1. The system drafts. A named human approves.
 2. Agents may get more competent. They may never give themselves more authority.
-3. Every money or customer-facing action needs a reconstructable Decision Package plus evidence.
-4. Do not publish accuracy, ROI, or customer counts you cannot show on real jobs.
+3. Every money-facing or customer-facing action requires a reconstructable Decision Package plus evidence.
+4. Do not publish accuracy, ROI, customer counts, certifications, or revenue you cannot prove on real jobs.
 
 ## Canonical code (private)
 
-Pinned on this account. Company home will be [github.com/Orpaynter-Inc](https://github.com/Orpaynter-Inc). These four transfer there later. Nothing else moves until then.
+Company home is [github.com/Orpaynter-Inc](https://github.com/Orpaynter-Inc). Core repositories remain on the founder account (`github.com/orpaynter`) until formal Wave 1 transfer completes.
 
 | Repo | Role |
 |---|---|
-| [AIA](https://github.com/orpaynter/AIA) | ClaimFlow / intelligence backend. Local prototype, production-scoped foundation. |
-| [claimflow](https://github.com/orpaynter/claimflow) | One case state machine. Pages are views. TRAE/AIA gate release. |
-| [orpa](https://github.com/orpaynter/orpa) | Operator console. Identity-bound approve / reject. Payments off. |
-| [orpaynter-web](https://github.com/orpaynter/orpaynter-web) | Public product site. Record / Arena. Synthetic proving ground. |
+| [AIA](https://github.com/orpaynter/AIA) | Backend authority & AGSI intelligence foundation (FastAPI, Decision Package logic, human-gate controls). |
+| [claimflow](https://github.com/orpaynter/claimflow) | Internal claims state-machine engine repository (one case state machine, TRAE/AIA release gate). *Repository slug only — not the public product name.* |
+| [orpa](https://github.com/orpaynter/orpa) | Governed operator console. Identity-bound approve / reject. Fail-closed posture. Payments disabled. |
+| [orpaynter-web](https://github.com/orpaynter/orpaynter-web) | Public OrPaynter storefront, interactive demo (`/demo`), OrPaynter OS preview (`/os`), and public audit surface (`/audit.html`). |
+| [o-](https://github.com/orpaynter/o-) | OrPaynter Storm-to-Dispatch Platform (4-portal evidence-bound workflow + MRMS H3 hail & PDF geo-worker). |
 
 Map of everything else: **[canonical vs historical](https://github.com/orpaynter/me)**.
 
@@ -42,15 +43,16 @@ Map of everything else: **[canonical vs historical](https://github.com/orpaynter
 
 | URL | Fact |
 |---|---|
-| [orpaynter.ai](https://orpaynter.ai) | ClaimFlow Pilot. “AI drafts. You govern.” This is the public product. |
-| orpaynter.com | Not a working marketing site until the ClaimFlow story is on that domain without a login wall. |
+| [orpaynter.ai](https://orpaynter.ai) | Public OrPaynter storefront, interactive synthetic demo, OrPaynter OS preview, and `/audit.html` governance proof. |
+| orpaynter.com | Reserved apex domain; cutover pending formal verification and deployment alignment. |
 
-## What we do not claim
+## Where it stands
 
-No contractor headcount, no 98% accuracy, no ROI theater, no SOC 2 / PCI / GDPR certification, no “investor ready.” Those numbers are not evidenced. You will see results on your own jobs.
+- **Product status:** **NO-GO** for unsupervised customer production while end-to-end acceptance ([GACC #128](https://github.com/orpaynter/AIA/issues/128)) remains open.
+- **What we do not claim:** No contractor headcount, no 98% accuracy, no ROI theater, no SOC 2 / PCI / GDPR certification, no booked customer revenue, and no “investor ready” theater. Results must be proven on real jobs.
 
 ## People
 
-**Oliver Paynter** — Founder / CEO. Roofer first.  
+**Oliver Paynter** — Founder & CEO. Roofer first.  
 Company GitHub: [Orpaynter-Inc](https://github.com/Orpaynter-Inc) (company face).  
-This GitHub organization is the company face. Wave 1 repos still live on `orpaynter` until transfer.
+Founder account: [orpaynter](https://github.com/orpaynter).
