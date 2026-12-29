@@ -1,0 +1,28 @@
+name: Security Guard Self-Test
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  security-guard:
+    name: Security Guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run guard.py synthetic fixture unit tests
+        run: python3 -I -m unittest discover -s .github/repo-guard -p 'test_*.py' -v
+
+      - name: Self-scan repository blobs (read-only)
+        run: python3 -I .github/repo-guard/guard.py --repo-dir . --commit HEAD
