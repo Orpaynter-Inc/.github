@@ -56,8 +56,29 @@ jobs:
             python3 -I "$RUNNER_TEMP/guard.py" --repo-dir "$GITHUB_WORKSPACE" --commit HEAD
           fi
 
-      - name: Run Gitleaks secret scan
+      - name: Run Gitleaks secret scan (MIT CLI)
         if: ${{ inputs.run_gitleaks }}
-        uses: gitleaks/gitleaks-action@v2
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          COMMIT_SHA: ${{ github.sha }}
+          GITLEAKS_VERSION: '8.30.1'
+          GITLEAKS_SHA256: '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb'
+        run: |
+          set -euo pipefail
+          TARBALL="$RUNNER_TEMP/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -fsSL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" -o "$TARBALL"
+          echo "${GITLEAKS_SHA256}  ${TARBALL}" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/gitleaks-bin"
+          tar -xzf "$TARBALL" -C "$RUNNER_TEMP/gitleaks-bin" gitleaks
+          GITLEAKS="$RUNNER_TEMP/gitleaks-bin/gitleaks"
+
+          if [ "$EVENT_NAME" = "pull_request" ] && [ -n "$PR_BASE" ] && [ -n "$PR_HEAD" ] && git rev-parse --verify "${PR_BASE}^{commit}" >/dev/null 2>&1 && git rev-parse --verify "${PR_HEAD}^{commit}" >/dev/null 2>&1; then
+            "$GITLEAKS" detect --source . --no-banner --redact --log-opts "${PR_BASE}..${PR_HEAD}"
+          elif [ "$EVENT_NAME" = "push" ] && [ -n "$PUSH_BEFORE" ] && [ "$PUSH_BEFORE" != "0000000000000000000000000000000000000000" ] && git rev-parse --verify "${PUSH_BEFORE}^{commit}" >/dev/null 2>&1; then
+            "$GITLEAKS" detect --source . --no-banner --redact --log-opts "${PUSH_BEFORE}..${COMMIT_SHA}"
+          else
+            "$GITLEAKS" detect --source . --no-banner --redact --log-opts "-n 1 ${COMMIT_SHA}"
+          fi
