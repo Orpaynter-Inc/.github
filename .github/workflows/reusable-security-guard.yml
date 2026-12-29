@@ -1,0 +1,63 @@
+name: Reusable Security Guard
+
+on:
+  workflow_call:
+    inputs:
+      guard_ref:
+        description: 'Immutable commit SHA (or ref) of Orpaynter-Inc/.github hosting guard.py'
+        required: false
+        type: string
+        default: 'main'
+      run_gitleaks:
+        description: 'Run Gitleaks secret scan alongside raw-byte malware scan'
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  security-guard:
+    name: Security Guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout target repository (read-only)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Fetch pinned central guard.py from Orpaynter-Inc/.github
+        env:
+          GUARD_REF: ${{ inputs.guard_ref || 'main' }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/orpaynter-guard"
+          cd "$RUNNER_TEMP/orpaynter-guard"
+          git init -q
+          git remote add origin https://github.com/Orpaynter-Inc/.github.git
+          git fetch -q --depth 1 origin "$GUARD_REF"
+          git show FETCH_HEAD:.github/repo-guard/guard.py > "$RUNNER_TEMP/guard.py"
+
+      - name: Run read-only raw-byte malware scan
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          ALLOW_REF=""
+          if git rev-parse --verify "origin/$DEFAULT_BRANCH" >/dev/null 2>&1; then
+            ALLOW_REF="origin/$DEFAULT_BRANCH"
+          fi
+          if [ -n "$ALLOW_REF" ]; then
+            python3 -I "$RUNNER_TEMP/guard.py" --repo-dir "$GITHUB_WORKSPACE" --commit HEAD --allowlist-ref "$ALLOW_REF"
+          else
+            python3 -I "$RUNNER_TEMP/guard.py" --repo-dir "$GITHUB_WORKSPACE" --commit HEAD
+          fi
+
+      - name: Run Gitleaks secret scan
+        if: ${{ inputs.run_gitleaks }}
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
